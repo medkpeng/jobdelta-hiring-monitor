@@ -1,0 +1,52 @@
+snapshot_utc,company,board,department,listed_postings,postings_with_salary_text
+2026-12-22T18:07:46Z,Figma,greenhouse:figma,Sales,47,16
+2026-12-22T18:07:46Z,Figma,greenhouse:figma,Engineering,28,27
+2026-12-22T18:07:46Z,Figma,greenhouse:figma,Marketing,15,11
+2026-12-22T18:07:46Z,Figma,greenhouse:figma,Figma Weave,14,5
+2026-12-22T18:07:46Z,Figma,greenhouse:figma,Design,11,11
+2026-12-22T18:07:46Z,Figma,greenhouse:figma,Business Operations,8,7
+2026-12-22T18:07:46Z,Figma,greenhouse:figma,Customer Operations and Support,8,6
+2026-12-22T18:07:46Z,Figma,greenhouse:figma,Early Career,6,0
+2026-12-22T18:07:46Z,Figma,greenhouse:figma,Product,5,5
+2026-12-22T18:07:46Z,Figma,greenhouse:figma,People,4,4
+2026-12-22T18:07:46Z,Figma,greenhouse:figma,Talent,3,1
+2026-12-22T18:07:46Z,Figma,greenhouse:figma,Business Development,2,2
+2026-12-22T18:07:46Z,Figma,greenhouse:figma,Legal,1,0
+2026-12-22T18:07:47Z,Linear,ashby:linear,GTM,19,1
+2026-12-22T18:07:47Z,Linear,ashby:linear,Product,13,8
+2026-12-22T18:07:47Z,Linear,ashby:linear,Operations,1,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Dev,97,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Delta,57,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Echo,26,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Legal,22,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Finance,18,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Information Security,18,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Business Development,14,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Design,13,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Product Development,10,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Technical Operations,8,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Engineering,6,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Recruiting,6,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Global Security and Investigations,5,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Administrative,4,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Mission Operations,3,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,People,3,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Communications,1,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Core Operations,1,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Product Support,1,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Recruiting Operations,1,0
+2026-12-22T18:07:47Z,Palantir,lever:palantir,Sales,1,0
+2026-12-22T18:07:59Z,Ramp,ashby:ramp,Sales,84,78
+2026-12-22T18:07:59Z,Ramp,ashby:ramp,Engineering,36,36
+2026-12-22T18:07:59Z,Ramp,ashby:ramp,Marketing,19,19
+2026-12-22T18:07:59Z,Ramp,ashby:ramp,People & Talent,12,12
+2026-12-22T18:07:59Z,Ramp,ashby:ramp,Customer Experience,5,5
+2026-12-22T18:07:59Z,Ramp,ashby:ramp,Design,5,5
+2026-12-22T18:07:59Z,Ramp,ashby:ramp,Finance,5,5
+2026-12-22T18:07:59Z,Ramp,ashby:ramp,Compliance,4,3
+2026-12-22T18:07:59Z,Ramp,ashby:ramp,Risk,4,4
+2026-12-22T18:07:59Z,Ramp,ashby:ramp,Product,2,2
+2026-12-22T18:07:59Z,Ramp,ashby:ramp,Business Development,1,1
+2026-12-22T18:07:59Z,Ramp,ashby:ramp,Data,1,1
+2026-12-22T18:07:59Z,Ramp,ashby:ramp,Deal Desk,1,1
+2026-12-22T18:07:59Z,Ramp,ashby:ramp,Legal,1,1
