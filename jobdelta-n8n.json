@@ -1,0 +1,194 @@
+{
+  "name": "JobDelta | Track pay edits and distinguish filter exits from missing jobs",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "dd31284b-5ae9-4e56-9c2d-2677e048abe2",
+      "name": "Run one check",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -540,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Offline sample. A salary-only monitor sees these three different events.\nconst checkedAt = '2026-01-12T10:00:00Z';\nfunction listing(jobId, title, salary, kind, oldPay) {\n  return {\n    board: 'ashby:example', company: 'Example Labs', jobId, title,\n    location: 'London', salary, kind, checkedAt,\n    url: 'https://example.invalid/jobs/' + jobId,\n    firstSeenAt: '2026-01-06T10:00:00Z',\n    lastSeenAt: kind === 'removed' ? '2026-01-10T10:00:00Z' : checkedAt,\n    changedFields: oldPay ? ['salary'] : [],\n    previous: oldPay ? { salary: oldPay } : {},\n    previousSalary: oldPay || '', previousLocation: '',\n    eventId: 'demo-' + jobId\n  };\n}\nreturn [{ json: { demo: true, body: [\n  listing('101', 'Platform Engineer', '£85k–£110k', 'updated', '£80k–£105k'),\n  listing('102', 'Data Analyst', '', 'exited', '£60k–£70k'),\n  listing('103', 'Product Designer', '£70k–£90k', 'removed')\n] } }];"
+      },
+      "id": "292218fa-c703-4637-969b-86e255401777",
+      "name": "Three fictional changes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -130,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Edit these four values. One successful board costs $0.012 even with no events.\nconst board = 'ashby:linear';\nconst monitorKey = 'n8n-pay-watch';\nconst salaryOnly = true;\nconst emitInitial = true;\n\nif (typeof board !== 'string' || !/^(ashby|greenhouse|lever|lever-eu):[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$/.test(board)) {\n  throw new Error('Use one provider:slug, for example greenhouse:stripe or ashby:linear.');\n}\nif (typeof monitorKey !== 'string' || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(monitorKey)) {\n  throw new Error('Use a lowercase monitor key of 1–40 letters, digits or hyphens, starting with a letter or digit.');\n}\nif (typeof salaryOnly !== 'boolean' || typeof emitInitial !== 'boolean') {\n  throw new Error('Use true or false without quotes for both flags.');\n}\nreturn [{ json: { boards: [board], mode: 'monitor', monitorKey, salaryOnly, emitInitial } }];"
+      },
+      "id": "7938012d-98b9-4362-ab65-f90cc38ba28f",
+      "name": "Choose one board",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -340,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/actors/pppdk~jobdelta-ats-jobs-scraper/run-sync-get-dataset-items?format=json&maxTotalChargeUsd=0.012&timeout=120",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json",
+              "neverError": false
+            }
+          },
+          "timeout": 145000
+        }
+      },
+      "id": "c2735cbe-6fc5-4004-af65-376a2c52243f",
+      "name": "Check via Apify (paid)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -60,
+        340
+      ],
+      "disabled": true,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const inputs = $input.all();\nif (inputs.length !== 1) throw new Error('Expected one response. Check the workflow wiring.');\nconst { demo, body, headers, statusCode } = inputs[0].json;\nconst source = demo === true ? 'demo' : 'live';\nif (source === 'live' && (!Number.isInteger(statusCode) || statusCode < 200 || statusCode >= 300)) {\n  throw new Error('Missing successful HTTP response. Check the paid node and the Apify run before retrying.');\n}\nif (!Array.isArray(body)) throw new Error('Expected a JSON dataset array. Keep full response enabled.');\nconst total = headers?.['x-apify-pagination-total'] ?? headers?.['X-Apify-Pagination-Total'];\nif (total != null && Number(total) !== body.length) {\n  throw new Error('Incomplete dataset. Recover the original dataset in Apify before running again.');\n}\nif (body.length === 0) {\n  return [{ json: { source, route: 'no_events', isEvent: false } }];\n}\nconst routes = new Map([\n  ['new', 'upsert'], ['entered', 'upsert'], ['updated', 'upsert'], ['reopened', 'upsert'],\n  ['exited', 'left_filter'], ['removed', 'absent']\n]);\nconst seen = new Map();\nconst output = [];\nfor (const row of body) {\n  if (!row || !routes.has(row.kind) || ![row.eventId, row.board, row.jobId].every(v => typeof v === 'string' && v.trim())) {\n    throw new Error('Invalid monitor event. Check mode and inspect the Apify dataset.');\n  }\n  if (seen.has(row.eventId)) {\n    if (seen.get(row.eventId) !== JSON.stringify(row)) throw new Error('Conflicting records for one event ID.');\n    continue;\n  }\n  seen.set(row.eventId, JSON.stringify(row));\n  const route = routes.get(row.kind);\n  output.push({ json: {\n    ...row, source, route, isEvent: true, listingKey: row.board + '/' + row.jobId,\n    listedOnBoard: row.kind !== 'removed', matchesNow: route === 'upsert'\n  }, pairedItem: { item: 0 } });\n}\nreturn output;"
+      },
+      "id": "10a5e7bf-d699-4aca-8b35-ee7790dfaab7",
+      "name": "Classify listing changes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        270,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1 · Free demo\nExecute once. The connected path uses fictional listings with no credentials or calls to Apify. Inspect **Classify listing changes** to see a pay edit, a missing pay range and a missing listing.",
+        "height": 170,
+        "width": 680,
+        "color": 4
+      },
+      "id": "69fa4607-8f55-419a-83bb-e9a1344eb892",
+      "name": "Start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        -225
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2 · Optional live check · $0.012 per successful board\nOne board per run, including baseline, zero matches and unchanged runs.\n\n1. Edit **Choose one board**. Keep the key and filters for future checks.\n2. On **Check via Apify (paid)** select Header Auth using Authorization and a Bearer credential. Enable the node.\n3. Move the trigger connection from the demo to **Choose one board**. Run manually. First run emits current matches by default. Later runs emit changes.\n\n[JobDelta on Apify](https://apify.com/pppdk/jobdelta-ats-jobs-scraper)",
+        "height": 295,
+        "width": 805,
+        "color": 3
+      },
+      "id": "1ef9c956-8b3a-4662-a0e6-d44acef4fe39",
+      "name": "Go live",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3 · Route by `$json.route`\n**upsert** — save a currently matching listing.\n\n**left_filter** — still on the board. Remove from the filtered view only.\n\n**absent** — missing on repeated checks. The reason is unknown.\n\n**no_events** — no dataset rows. Skip job writes and alerts.\n\nUse `eventId` for deduplication and `listingKey` for updates.",
+        "height": 340,
+        "width": 455,
+        "color": 5
+      },
+      "id": "d0369003-71eb-47ce-accd-c364e2d850bb",
+      "name": "Use the output",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        195,
+        245
+      ]
+    }
+  ],
+  "connections": {
+    "Run one check": {
+      "main": [
+        [
+          {
+            "node": "Three fictional changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Three fictional changes": {
+      "main": [
+        [
+          {
+            "node": "Classify listing changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose one board": {
+      "main": [
+        [
+          {
+            "node": "Check via Apify (paid)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check via Apify (paid)": {
+      "main": [
+        [
+          {
+            "node": "Classify listing changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
