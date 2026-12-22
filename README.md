@@ -10,6 +10,8 @@ This toolkit helps job board operators, recruiting teams and n8n builders handle
 
 On 22 December 2026, Figma, Linear, Palantir and Ramp listed 680 postings in total. Sales accounted for 84 of 180 postings at Ramp and 47 of 152 at Figma. [See sources and extraction limits](SAMPLE.md). A posting can describe multiple openings, and a missing listing cannot confirm a hire.
 
+**[Preview the four-board export on Apify](https://apify.com/pppdk/jobdelta-ats-jobs-scraper/examples/export-hiring-signals-by-department?utm_source=github&utm_medium=sample)**. Opening the example is free. Running all four boards successfully costs $0.048. Download the raw snapshot JSON and [summarize it by department](SAMPLE.md#repeat-the-analysis).
+
 To prepare a new watchlist, open the [browser tool](https://jobdelta.medkpeng.chatgpt.site/watchlist/?utm_source=github&utm_medium=readme) or download [watchlist.html](https://raw.githubusercontent.com/medkpeng/jobdelta-hiring-monitor/main/watchlist.html) and open it locally. No install or sign-in required. Paste one official board URL or ID per line.
 
 ```text
