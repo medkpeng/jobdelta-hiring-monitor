@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free ATS watchlist builder for Greenhouse, Lever &amp; Ashby | JobDelta</title>
+<meta name="description" content="Turn public job board URLs into batches for a hiring monitor. Check your list, estimate Apify fees and try a free n8n salary change workflow.">
+<link rel="canonical" href="https://jobdelta.medkpeng.chatgpt.site/watchlist/">
+<style>
+*{box-sizing:border-box}body{--ink:#0b302b;--soft:#47645f;--edge:#d4e2da;--lime:#bcf793;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;margin:0;background:#fcfdfb;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+nav,main,footer{width:min(1110px,91%);margin:auto}nav,.brand,.actions,.between,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--edge)}nav{min-height:72px;font-weight:580;font-size:.94rem}nav a,footer a{color:inherit}.brand{text-decoration:none;gap:9px;font-size:1.4rem;font-weight:720;letter-spacing:-1px}.brand svg{width:33px;height:33px}
+a{color:#0a6251;text-underline-offset:4px}a:hover{opacity:.82}h1,h2,p{margin:0}h1{font-size:clamp(2.65rem,5.4vw,4.6rem);line-height:1.04;font-weight:640;letter-spacing:-.065em;margin:14px 0}em{font-family:Georgia,serif;font-weight:400;color:#0c6353}main{padding:clamp(34px,4vw,64px) 0}.tag{font:600 .78rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.45px;color:#0c6254}.sub{font-size:1.1rem;color:var(--soft);max-width:740px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:34px 0 24px}.box{min-width:0;padding:clamp(18px,2.6vw,32px);border-radius:20px;background:white;border:1px solid var(--edge)}h2{font-size:1.34rem;line-height:1.22;letter-spacing:-.035em;margin-bottom:9px}.help,small,footer{font-size:.89rem;color:var(--soft)}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #bccfc6;border-radius:8px;background:transparent;padding:9px 13px;max-width:100%}textarea,input{font: .9rem/1.6 var(--mono);width:100%;background:#f8fbf8}textarea{resize:vertical;min-height:144px;margin:15px 0 7px;white-space:pre;overflow:auto}input{margin:6px 0 13px}label,summary{font-weight:580;font-size:.93rem}button,select,summary{cursor:pointer}button,.button{font-weight:590;font-size:.92rem}button:hover{background:#f2f7f2}button:disabled{opacity:.5;cursor:default}button.plain{border:none;text-decoration:underline;text-underline-offset:4px;color:#175d50;padding:5px 0}.between h2{margin:0}.between{margin-bottom:9px}select{padding:6px;background:#fff;font-size:.9rem;min-width:80px}
+.output{background:#0b4037;color:#f6fffa;border:0}.output .tag,.output a,.output .help,.output small{color:#c4e7d9}.output select{background:#0b4037;color:white;border-color:#74a598}.output button{border-color:#86b5a5}.output button:hover{background:#185b50}.estimate{font-size:clamp(2.5rem,4.5vw,3.4rem);font-weight:610;letter-spacing:-.05em;line-height:1.2;color:var(--lime);font-variant-numeric:tabular-nums}.batch{border-top:1px solid #477166;padding-top:18px;margin-top:19px}.output pre,details pre{font:.85rem/1.56 var(--mono);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 17px;max-height:194px}.output pre{background:#062f28;padding:15px;border-radius:10px}.actions{justify-content:flex-start;gap:10px}.output .button{padding:10px 15px;background:var(--lime);border:0;border-radius:8px;color:#0b302b;text-decoration:none}#errors{color:#9b3517}#errors,#duplicates{margin-top:10px}#counts{font-size:.92rem;color:#0b6554;font-weight:570}
+.try{margin-top:14px}.paths{background:#edf5ed;padding:clamp(20px,3vw,34px);border-radius:18px;display:grid;grid-template-columns:1fr 1fr;gap:40px}.paths p{color:var(--soft);margin:8px 0 14px}.paths a{font-size:.94rem;font-weight:590}.paths h2{margin-top:10px}.paths .actions{gap:18px}footer{border-top:1px solid var(--edge);padding:22px 0 40px}*:focus-visible{outline:3px solid #3498e0;outline-offset:3px}
+@media(max-width:825px){.cols,.paths{grid-template-columns:minmax(0,1fr)}.cols{margin-top:23px;gap:16px}main,nav,footer{max-width:620px}.paths{gap:28px}.tag{letter-spacing:1.05px}h1{font-size:clamp(2.4rem,8vw,3rem)}nav{min-height:60px}nav .brand{font-size:1.2rem}nav .brand svg{width:28px;height:28px}.box{border-radius:14px}.actions{gap:7px}button,.button{font-size:.87rem}textarea{min-height:130px}}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="https://jobdelta.medkpeng.chatgpt.site/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#093e37"/>
+  <path d="M187 167v-33q0-21 21-21h96q21 0 21 21v33" fill="none" stroke="#bafaa1" stroke-width="32"/>
+  <rect x="81" y="155" width="350" height="241" rx="46" fill="#e7ffde"/>
+  <path d="M81 246c87 44 262 44 350 0" fill="none" stroke="#093e37" stroke-width="22"/>
+  <rect x="226" y="247" width="60" height="56" rx="12" fill="#093e37"/>
+  <circle cx="384" cy="359" r="84" fill="#b6fb72" stroke="#093e37" stroke-width="18"/>
+  <path d="M354 388l59-59m-54 0h54v54" fill="none" stroke="#093e37" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+JobDelta</a><a href="#starter">Sample data &amp; n8n</a></nav></header>
+<main>
+<p class="tag">Free watchlist builder &nbsp; / &nbsp; Greenhouse · Lever · Ashby</p>
+<h1>Plan your <em>hiring monitor.</em></h1>
+<p class="sub">Paste job board links to remove duplicates, estimate the cost and split your list into runs of up to 20 boards. Your list stays in this browser.</p>
+<noscript>This tool needs JavaScript. You can still download the sample and workflow below.</noscript>
+<div class="cols">
+<section class="box">
+<div class="between"><h2><label style="font:inherit" for="boards">Company boards</label></h2><button class="plain" id="reset">Load example</button></div>
+<p class="help">One official HTTPS board link or ID per line. Company names and custom careers domains need a matching ATS link.</p>
+<textarea id="boards" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="greenhouse:figma"></textarea>
+<div class="between"><span id="counts" aria-live="polite"></span><button class="plain" id="clear">Clear list</button></div>
+<details id="errors" hidden><summary id="bad"></summary><pre id="badLines"></pre></details>
+<details id="duplicates" hidden><summary id="dup"></summary><pre id="dups"></pre></details>
+<div style="margin-top:16px"><label for="key">Monitor name</label><input id="key" value="watchlist" spellcheck="false" autocapitalize="off" autocomplete="off"></div>
+<p id="error" role="alert" style="color:#9b3517"></p>
+<p class="help">This tool checks the format only. Reuse the same name, boards and filters for future comparisons. A new monitor saves a baseline silently on its first run.</p>
+</section>
+<section class="box output">
+<div class="between"><label class="tag" for="freq">Estimated Actor fees</label><select id="freq"><option value="1">One pass</option><option value="4">4 weekly passes</option><option selected value="30">30 daily passes</option><option value="60">Twice daily for 30 days</option></select></div>
+<p class="estimate" id="estimate" aria-live="polite"></p>
+<p class="help" id="math"></p>
+<div class="between batch"><label for="which">Apify input JSON</label><select id="which"></select></div>
+<pre id="payload" tabindex="0"></pre>
+<div class="actions"><button id="copy">Copy batch</button><button id="save">Save JSON</button><a class="button" href="https://apify.com/pppdk/jobdelta-ats-jobs-scraper?utm_source=watchlist&amp;utm_medium=tool&amp;utm_campaign=first_check">Open Apify ↗</a></div>
+<p class="help try" id="tip" aria-live="polite"></p>
+</section>
+</div>
+<section class="paths" id="starter">
+<div><span class="tag">01 / Department data</span><h2>680 postings across four employers</h2><p>On 22 Dec 2026, Sales accounted for 84 of 180 postings at Ramp and 47 of 152 at Figma. Compare 51 groups across Figma, Linear, Palantir and Ramp.</p><div class="actions"><a href="https://jobdelta.medkpeng.chatgpt.site/hiring-sample.csv" download>Download CSV ↓</a><a href="https://github.com/medkpeng/jobdelta-hiring-monitor/blob/main/SAMPLE.md">Sources &amp; limits</a></div></div>
+<div><span class="tag">02 / Free n8n workflow</span><h2>Did the job close or did the pay disappear?</h2><p>Import the workflow and execute the three fictional examples. The paid branch is disabled and disconnected. Live mode checks one board at a time.</p><div class="actions"><a href="https://jobdelta.medkpeng.chatgpt.site/jobdelta-n8n.json" download>Get workflow ↓</a><a href="https://github.com/medkpeng/jobdelta-hiring-monitor/blob/main/N8N.md">Setup guide</a></div></div>
+</section>
+</main>
+<footer><span>JobDelta · $0.012 per successful board, including baselines, unchanged runs and zero matches.</span><a href="https://apify.com/pppdk/jobdelta-ats-jobs-scraper/pricing">See pricing</a></footer>
+<script>
+'use strict'
+// One official URL or provider:slug per line. No network, DOM or storage access.
+function buildWatchlist(text, key = 'watchlist') {
+  if (typeof text !== 'string') throw new TypeError('Paste one board ID or URL per line.');
+  if (typeof key !== 'string' || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(key)) {
+    throw new Error('Use 1–40 lowercase letters, digits or hyphens for the monitor key. Start with a letter or digit.');
+  }
+
+  // Keep the raw path until validation. Browser URL parsing would resolve /../
+  // and accept some explicit ports, turning invalid lines into valid board IDs.
+  const hosts = new Map([
+    ['boards.greenhouse.io', ['greenhouse', 'greenhouse']],
+    ['job-boards.greenhouse.io', ['greenhouse', 'greenhouse']],
+    ['jobs.ashbyhq.com', ['ashby', 'posting']],
+    ['jobs.lever.co', ['lever', 'posting']],
+    ['jobs.eu.lever.co', ['lever-eu', 'posting']],
+    ['boards-api.greenhouse.io', ['greenhouse', 'greenhouseApi']],
+    ['api.ashbyhq.com', ['ashby', 'ashbyApi']],
+    ['api.lever.co', ['lever', 'leverApi']],
+    ['api.eu.lever.co', ['lever-eu', 'leverApi']]
+  ]);
+  const paths = {
+    greenhouse: /^\/([A-Za-z0-9][A-Za-z0-9_.-]{0,99})(?:\/jobs\/[0-9]+)?\/?$/,
+    posting: /^\/([A-Za-z0-9][A-Za-z0-9_.-]{0,99})(?:\/[A-Za-z0-9_-]+(?:\/apply|\/application)?)?\/?$/,
+    greenhouseApi: /^\/v1\/boards\/([A-Za-z0-9][A-Za-z0-9_.-]{0,99})\/jobs\/?$/,
+    ashbyApi: /^\/posting-api\/job-board\/([A-Za-z0-9][A-Za-z0-9_.-]{0,99})\/?$/,
+    leverApi: /^\/v0\/postings\/([A-Za-z0-9][A-Za-z0-9_.-]{0,99})\/?$/
+  };
+  function normalize(line) {
+    if (Array.from(line).length > 2048 || /[\x00-\x20\x7f\\]/.test(line)) return null;
+    const id = /^(ashby|greenhouse|lever|lever-eu):([A-Za-z0-9][A-Za-z0-9_.-]{0,99})$/i.exec(line);
+    if (id) return id[1].toLowerCase() + ':' + id[2];
+    const url = /^https:\/\/([a-z0-9.-]+)(\/[^?#]*)(?:[?#][\s\S]*)?$/i.exec(line);
+    if (!url) return null;
+    const spec = hosts.get(url[1].toLowerCase());
+    if (!spec) return null;
+    const [provider, pathType] = spec;
+    const match = paths[pathType].exec(url[2]);
+    if (!match || (provider === 'greenhouse' && match[1].toLowerCase() === 'embed')) return null;
+    return provider + ':' + match[1];
+  }
+
+  const seen = new Set();
+  const duplicates = [], invalid = [], batches = [];
+  for (const raw of text.split(/\r\n?|\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    const id = normalize(line);
+    if (!id) invalid.push(line);
+    else if (seen.has(id)) duplicates.push(id);
+    else seen.add(id);
+  }
+  const boards = Array.from(seen);
+  // Actor state is scoped to board + filters inside the named monitor.
+  // Reusing the key across sequential batches keeps history when a list moves.
+  for (let i = 0; i < boards.length; i += 20) {
+    batches.push({ boards: boards.slice(i, i + 20), mode: 'monitor', monitorKey: key, emitInitial: false });
+  }
+  return { boards, duplicates, invalid, batches };
+}
+
+const $ = id => document.getElementById(id)
+const example=['https://job-boards.greenhouse.io/figma','https://jobs.ashbyhq.com/linear','lever:palantir','ashby:ramp'].join('\n')
+let result
+function money(n){return '$'+(12*n/1000).toFixed(n%5===0?2:3)}
+function refresh(){
+  $('error').textContent=''
+  try {result=buildWatchlist($('boards').value,$('key').value)}
+  catch(e){$('error').textContent=e.message;result={boards:[],invalid:[],duplicates:[],batches:[]}}
+  const {boards,invalid,duplicates,batches}=result
+  $('counts').textContent=boards.length+' unique board'+(boards.length===1?'':'s')+' · '+batches.length+' batch'+(batches.length===1?'':'es')
+  $('errors').hidden=!invalid.length
+  $('duplicates').hidden=!duplicates.length
+  $('bad').textContent=invalid.length+' unsupported '+(invalid.length===1?'line':'lines')+' excluded'
+  $('badLines').textContent=invalid.join('\n')
+  $('dup').textContent=duplicates.length+' duplicate'+(duplicates.length===1?'':'s')+' removed'
+  $('dups').textContent=duplicates.join('\n')
+  $('which').replaceChildren(...batches.map((item,i)=>new Option('Batch '+(i+1)+' of '+batches.length,''+i)))
+  $('which').disabled=$('copy').disabled=$('save').disabled=!boards.length
+  price();show()
+}
+function price(){
+  const n=result.boards.length, p=Number($('freq').value)
+  $('estimate').textContent=money(n*p)
+  $('math').textContent=n+' boards × '+p+' pass'+(p===1?'':'es')+' × $0.012 if all succeed.'
+}
+function show(){
+  const batch=result.batches[+$('which').value]
+  $('payload').textContent=batch?JSON.stringify(batch,null,2):'Add a supported board and a valid monitor name.'
+  $('tip').textContent=batch?'Paste this batch in Apify’s JSON tab. Review before running. This batch costs '+money(batch.boards.length)+' if all succeed. Run batches in sequence.':'No paid check starts here.'
+}
+$('boards').oninput=$('key').oninput=refresh
+$('freq').onchange=price
+$('which').onchange=show
+$('reset').onclick=()=>{$('boards').value=example;$('key').value='watchlist';refresh()}
+$('clear').onclick=()=>{$('boards').value='';refresh();$('boards').focus()}
+$('copy').onclick=async()=>{
+  try {await navigator.clipboard.writeText($('payload').textContent);$('tip').textContent='Copied. Open Apify and paste this batch in the JSON tab.'}
+  catch {const r=document.createRange(),sel=window.getSelection();r.selectNodeContents($('payload'));sel.removeAllRanges();sel.addRange(r);$('tip').textContent='JSON selected. Press Ctrl+C or ⌘C to copy.'}
+}
+$('save').onclick=()=>{
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([$('payload').textContent],{type:'application/json'}))
+  link.download=$('key').value+'-batch-'+(+($('which').value)+1)+'.json'
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+}
+$('boards').value=example;refresh()
+</script>
+</body></html>
